@@ -29,7 +29,7 @@ export default function Projects({ onOpenCaseStudy, onOpenArticle }) {
                 ))}
               </div>
               <div className="project-external-link-row">
-                <a href="https://github.com/alex-bramwell/nosweat" className="project-external-link project-external-link-primary" target="_blank" rel="noopener">&uarr; GitHub repo</a>
+                <a href="https://github.com/AlexanderBramwell/nosweat" className="project-external-link project-external-link-primary" target="_blank" rel="noopener">&uarr; GitHub repo</a>
                 <a href="https://nosweat.fitness" className="project-external-link" target="_blank" rel="noopener">&rarr; Live demo</a>
                 <a href="https://www.figma.com/design/3XVEpFw6C9uTOu9EnjPw42/Untitled?node-id=0-1&t=GEyxAtsXUJJYUBY2-1" className="project-external-link" target="_blank" rel="noopener">
                   <svg className="project-external-link-icon" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true">

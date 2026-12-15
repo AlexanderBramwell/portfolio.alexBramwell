@@ -66,7 +66,7 @@ const PIPELINE_STEPS = [
   {
     label: "Live Site",
     desc: "You're looking at it. This portfolio and its Storybook are served from the same domain. What you see is what's documented.",
-    tech: "alex-bramwell.github.io",
+    tech: "alexanderbramwell.github.io",
   },
 ];
 

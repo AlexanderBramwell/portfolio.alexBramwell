@@ -4,7 +4,7 @@
     "label": "UX Engineer / Frontend Developer",
     "email": "alex.s.bramwell.86@gmail.com",
     "phone": "07961 099 889",
-    "url": "https://alex-bramwell.github.io/portfolio.alexBramwell/",
+    "url": "https://alexanderbramwell.github.io/portfolio.alexBramwell/",
     "location": {
       "region": "Nottinghamshire",
       "countryCode": "GB"
@@ -20,15 +20,15 @@
     "profiles": [
       {
         "network": "GitHub",
-        "url": "https://github.com/alex-bramwell"
+        "url": "https://github.com/AlexanderBramwell"
       },
       {
         "network": "Portfolio",
-        "url": "https://alex-bramwell.github.io/portfolio.alexBramwell/"
+        "url": "https://alexanderbramwell.github.io/portfolio.alexBramwell/"
       },
       {
         "network": "Storybook",
-        "url": "https://alex-bramwell.github.io/portfolio.alexBramwell/storybook/"
+        "url": "https://alexanderbramwell.github.io/portfolio.alexBramwell/storybook/"
       }
     ]
   },

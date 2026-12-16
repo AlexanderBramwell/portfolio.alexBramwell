@@ -3,6 +3,8 @@
 // I chose to keep all modal state here rather than using a router or global store.
 // There are only three modals (contact, case study, article) and they never nest
 // in ways that need URL history, so useState at the root keeps things simple.
+// Section links stay as hash anchors. useSectionDeepLink scrolls to that hash
+// (or to a path alias such as /work) once the sections have been rendered.
 //
 // The heavy modals (ContactModal, CaseStudy, ArticleModal, ThoughtsFab) are
 // lazy-loaded with React.lazy. They contain large SVG illustrations, GSAP timelines,
@@ -11,6 +13,7 @@
 
 import { useState, useEffect, lazy, Suspense } from "react";
 import { ThemeProvider } from "./context/ThemeContext";
+import { useSectionDeepLink } from "./hooks/useSectionDeepLink";
 import BackgroundCanvas from "./components/BackgroundCanvas";
 import Navbar from "./components/sections/Navbar";
 
@@ -30,6 +33,7 @@ import Contact from "./components/sections/Contact";
 import Footer from "./components/sections/Footer";
 
 export default function App() {
+  useSectionDeepLink();
   const [isNavigationScrolled, setIsNavigationScrolled] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isCaseStudyOpen, setIsCaseStudyOpen] = useState(false);

@@ -2,6 +2,7 @@
   "name": "alex-bramwell-portfolio",
   "private": true,
   "version": "1.0.0",
+  "homepage": "https://alexanderbramwell.github.io/portfolio.alexBramwell/",
   "type": "module",
   "scripts": {
     "dev": "vite",

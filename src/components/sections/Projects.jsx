@@ -157,16 +157,29 @@ export default function Projects({ onOpenCaseStudy, onOpenArticle }) {
                   title: "Zero Deposit flows",
                   text: "Designed clearer guarantor and deposit-replacement choices for tenants and managers, and built them in the front end.",
                 },
-                {
-                  title: "UI polish",
-                  text: "Fixed layout, table and form issues across the product, from mobile sign-up to overflowing tables.",
-                },
               ].map((item) => (
                 <div key={item.title} className="coho-also-card">
                   <div className="coho-also-title">{item.title}</div>
                   <p className="coho-also-text">{item.text}</p>
                 </div>
               ))}
+            </div>
+            <div className="coho-fixes">
+              <div className="coho-also-title">Small fixes</div>
+              <p className="coho-also-text">Alongside the bigger projects, I pick up small design fixes and build them myself.</p>
+              <ul>
+                {[
+                  "Shortened a tenant home page button that had grown too long, to match the shorter wording of its neighbour.",
+                  "Gave the stacked pricing cards on mobile sign-up a gap, and kept the order summary as a proper table on phones.",
+                  "Narrowed a number field on the property form that stretched across the whole width, reusing the sizing pattern used for small fields elsewhere.",
+                  "Fixed a property owners table where an action link was cut off mid-word, and lined the columns up from row to row.",
+                  "Stopped a modal close button from painting over the line under the modal title on tablet and desktop, in light and dark.",
+                  "On iPhone, made the hidden dock tab a floating pill, kept the app search list attached below its search box when the keyboard opens, and hid the dock while the side menu is open.",
+                  "Made the store app page calmer: fewer, clearer facts, publisher details in their own card, a shorter connect step and permissions grouped into drop-downs.",
+                ].map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
             </div>
           </div>
         </ScrollReveal>
@@ -181,7 +194,7 @@ export default function Projects({ onOpenCaseStudy, onOpenArticle }) {
           {[
             {
               company: "COHO",
-              summary: "At COHO I'm a Product Designer who builds. I design features in Figma and ship them in the Angular front end, including core parts of COHO Atrium, the app store and AI platform that launched in November 2026. I also work with AI agents day to day, with shared notes, clear rules and proper review before anything ships.",
+              summary: "COHO makes web software for managing HMOs and other shared homes. At COHO I'm a Product Designer who builds. I design features in Figma and ship them in the Angular front end, including core parts of COHO Atrium, the app store and AI platform that launched in November 2026. I also work with AI agents day to day, with shared notes, clear rules and proper review before anything ships.",
               tags: ["Product Design", "Angular", "SCSS", "Figma", "Design Systems", "AI Agents"],
               articleId: "how-i-build-with-ai",
             },

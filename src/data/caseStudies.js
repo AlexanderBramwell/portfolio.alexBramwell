@@ -16,7 +16,8 @@ export const CASE_STUDIES = {
     eyebrow: "Case Study · COHO",
     titleLines: ["COHO", "Atrium"],
     subtitle:
-      "Designing and building core parts of an app store and AI platform, from a loose brief to launch.",
+      "Designing and building the Atrium app dock and its motion, the store page and the AI connector panel, from a loose brief to launch.",
+    dockDemo: true,
     chips: ["Product Design", "Figma", "Angular", "SCSS", "Motion", "AI-assisted build"],
     links: [
       { href: "https://coho.life/management/atrium/apps/", label: "Atrium Store" },
@@ -28,24 +29,17 @@ export const CASE_STUDIES = {
       { label: "Timeline", value: "September to November 2026" },
       { label: "Platform", value: "Web app (Angular), desktop and mobile" },
     ],
-    heroImage: {
-      desktop: "case-study/atrium-store-desktop.jpg",
-      mobile: "case-study/atrium-store-mobile.jpg",
-      altDesktop: "The public COHO Atrium Store on desktop, with search, categories and app cards",
-      altMobile: "The public COHO Atrium Store on a phone",
-      caption: "The Atrium Store, live and public.",
-    },
     problem: {
       heading: "Still more idea than product",
       paragraphs: [
-        "COHO is a platform for managing shared homes. Atrium is its next layer: a place where COHO, partners and customers can add small apps that plug into COHO, plus a way for AI tools to connect to a customer's data.",
+        "COHO is web software for managing HMOs (houses in multiple occupation) and other shared homes. Landlords and letting agents use it to run their properties, tenancies, rent and maintenance, and tenants use their own part of it to see their tenancy, pay rent and raise maintenance issues. Atrium is its next layer: a place where COHO, partners and customers can add small apps that plug into COHO, plus a way for AI tools to connect to a customer's data.",
         "When I joined the work in September, Atrium was still more idea than product. It covered an app store, AI connections and an in-app assistant, and the team didn't yet agree on what tied them together. There was a fixed launch event in November, and developers were building fast with AI. Design had to keep up without becoming the bottleneck.",
       ],
     },
     role: {
       heading: "One of two designers",
       paragraphs: [
-        "I was one of two designers on Atrium, working closely with product and engineering. Early on I worked on the in-app AI assistant and on how apps open and sit alongside COHO. From mid-October my focus was the store page, the app dock and the AI connector panel, and I designed and built those in the front end. I also built the shared motion system that the dock and panels use.",
+        "I was one of two designers on Atrium, working closely with product and engineering. Early on I worked on the in-app AI assistant and on how apps open and sit alongside COHO. From mid-October my focus was the app dock, the store page and the AI connector panel, and I designed and built those in the front end. The dock is where most of the motion work went, and I built the shared motion system that the dock and panels now use.",
       ],
     },
     process: {
@@ -53,27 +47,27 @@ export const CASE_STUDIES = {
       steps: [
         {
           phase: "01",
-          title: "Finding the shape",
+          title: "The Dock",
           detail:
-            "I started by mapping how apps would be found, connected, opened and put aside while they kept running. Early ideas like a store in a modal, \"coming soon\" placeholder cards and letter tiles were tested and dropped.",
+            "Running apps needed somewhere to live when minimised. A sidebar was considered, but a horizontal dock along the bottom, a bit like the macOS dock, won out. It's a frosted-glass bar on every manager page that holds the apps you're using and the ones you've chosen to keep. Click an icon and the app opens over COHO. Minimise it and it flies back down into its icon, still running. Close and minimise are kept separate, so closing really ends an app. When the dock runs out of room, extra apps sit behind a frosted-glass \"+N\" button. On phones, the hidden dock became a floating pill so it didn't look like it was hanging in mid-air under Safari's address bar.",
         },
         {
           phase: "02",
-          title: "From modal to page",
+          title: "Making it feel physical",
           detail:
-            "The store began as a modal. Leadership felt a modal undersold something as important as an app store, so we prototyped it as a full page and compared the two. The page won. I redesigned it as a search-first store with featured cards, category chips, sorting, filters and a list view, built to stay usable with 100+ apps.",
+            "Most of COHO appears and disappears. I wanted the dock's things to move: fly, drop, bounce and land, so the dock feels like a place your apps live rather than a bar of buttons. Minimise an app and the window shrinks and flies into its icon while the dock gives a small bounce, so you can see where it went. Hide the dock and it lifts slightly, narrows and falls, and the \"Atrium Dock\" tab squashes as it catches it. The bounces stay small on purpose: if someone notices the bounce, it's too much.",
         },
         {
           phase: "03",
-          title: "The dock",
+          title: "Motion with rules",
           detail:
-            "Running apps needed somewhere to live when minimised. A sidebar was considered, but a horizontal dock along the bottom, a bit like the macOS dock, won out. Close and minimise are kept separate, so closing really ends an app. When the dock runs out of room, extra apps sit behind a frosted-glass \"+N\" button. On phones, the hidden dock became a floating pill so it didn't look like it was hanging in mid-air under Safari's address bar.",
+            "The dock was tuned by eye over many rounds, and small changes kept breaking it. I pulled about 33 one-off animations into 13 shared ones and wrote down eight rules behind them: enter gently and leave quickly, don't stack bounces, never fade frosted glass from the outside, keep the moving thing in front, and switch everything off for people who prefer reduced motion.",
         },
         {
           phase: "04",
-          title: "Motion with rules",
+          title: "From modal to page",
           detail:
-            "The dock was tuned by eye over many rounds, and small changes kept breaking it. I pulled about 33 one-off animations into 13 shared ones and wrote down the rules behind them: enter gently and leave quickly, don't stack bounces, never fade frosted glass from the outside, and switch everything off for people who prefer reduced motion.",
+            "The store began as a modal. Leadership felt a modal undersold something as important as an app store, so we prototyped it as a full page and compared the two. The page won. I redesigned it as a search-first store with featured cards, category chips, sorting, filters and a list view, built to stay usable with 100+ apps. Early ideas like a store in a modal, \"coming soon\" placeholder cards and letter tiles were tested and dropped.",
         },
         {
           phase: "05",
@@ -86,14 +80,28 @@ export const CASE_STUDIES = {
     shipped: {
       heading: "What shipped",
       items: [
+        "The app dock: minimise and restore flights, hover, hide and return, the \"+N\" overflow, attention badges and mobile behaviour.",
+        "A shared motion system (13 shared animations in place of about 33 one-off ones), a reusable edge light, and written motion rules for the rest of the product.",
         "A full-page Atrium Store with search, categories, filters and pricing shown clearly on each card.",
-        "The app dock, with minimise, close, overflow and mobile behaviour.",
         "The AI connector panel, including a clear empty state for accounts with no connections yet and mobile-friendly tabs.",
-        "A shared motion system and written motion rules for the rest of the product.",
-        "After launch: a tidier store app page with grouped permissions, and an animated loading state that takes its colours from the app's icon.",
+        "After launch: a tidier store app page with grouped permissions.",
       ],
     },
     visuals: [
+      {
+        kind: "image",
+        src: "case-study/atrium-connect-side-panel.png",
+        title: "Connect as a side panel",
+        caption: "Connecting an app from its store page. This is my Figma design for the connect step as a side panel.",
+        alt: "Store app page with the connect step as a side panel",
+      },
+      {
+        kind: "image",
+        src: "case-study/atrium-connect-modal.png",
+        title: "Connect as a modal",
+        caption: "The other option I explored: the connect step as a modal.",
+        alt: "The same connect step shown as a modal over the store app page",
+      },
       {
         kind: "diagram",
         id: "journey",
@@ -117,7 +125,7 @@ export const CASE_STUDIES = {
     takeaway: {
       heading: "What I took from it",
       paragraphs: [
-        "Designing and building the same screens meant decisions got tested in the real product straight away, not in a handoff. Writing the motion rules down mattered as much as the animations themselves, because it stopped good work being undone by the next change.",
+        "Designing and building the same screens meant decisions got tested in the real product straight away, not in a handoff. The dock taught me that motion is part of the design, not decoration: every movement tells you where something went or where it came from. Writing the motion rules down mattered as much as the animations themselves, because it stopped good work being undone by the next change.",
       ],
       articleId: "how-i-build-with-ai",
       articleLabel: "How I build with AI",
@@ -143,14 +151,14 @@ export const CASE_STUDIES = {
       { label: "Output", value: "Public design system site, internal design kit, docs" },
     ],
     heroImage: {
-      desktop: "case-study/atrium-design-home.jpg",
-      altDesktop: "The Atrium design system home page",
-      caption: "The Atrium design system, live.",
+      desktop: "case-study/ai-honeycomb-icons.png",
+      altDesktop: "Large and small Atrium honeycomb icons for the App Store",
+      caption: "The Atrium honeycomb I drew for the App Store icons, large for the Store header and small for the sidebar.",
     },
     problem: {
       heading: "Thirty apps, all looking different",
       paragraphs: [
-        "Atrium lets people build apps with AI tools, including staff who aren't developers and don't have access to COHO's code. The worry in the team was simple: thirty new apps, all looking different, showing up together at launch. COHO's developers get design guidance from the code itself. Everyone else had nothing.",
+        "COHO makes web software for managing HMOs and other shared homes. Atrium lets people build apps with AI tools, including staff who aren't developers and don't have access to COHO's code. The worry in the team was simple: thirty new apps, all looking different, showing up together at launch. COHO's developers get design guidance from the code itself. Everyone else had nothing.",
       ],
     },
     role: {
@@ -205,24 +213,31 @@ export const CASE_STUDIES = {
     visuals: [
       {
         kind: "image",
-        src: "case-study/atrium-design-button.jpg",
-        title: "A component page",
-        caption: "Each component shows its states and do's and don'ts. This is the button page in light mode.",
-        alt: "Atrium design system button component page in light mode",
+        src: "case-study/ai-hexagon-explorations.png",
+        title: "Hexagon explorations",
+        caption: "Ways into the Atrium hexagon. Every hexagon is its own shape with a stroke, magenta is always COHO, and everything else is an app.",
+        alt: "Twelve explorations of the Atrium hexagon mark",
       },
       {
         kind: "image",
-        src: "case-study/atrium-design-button-dark.jpg",
-        title: "The same page, dark",
-        caption: "The button page again, with the docs site in dark mode.",
-        alt: "Atrium design system button component page in dark mode",
+        src: "case-study/ai-connector-plugs.png",
+        title: "An icon for the AI connector",
+        caption: "Options for the AI connector icon, from the Atrium blocks to plugs, each shown large and at small sizes.",
+        alt: "Icon options for the AI connector, shown large and small",
       },
       {
         kind: "image",
-        src: "case-study/atrium-design-for-ai.jpg",
-        title: "Written for AI tools",
-        caption: "One place that gives an AI tool the rules, the app contract and the design system.",
-        alt: "Atrium design system page about building with AI",
+        src: "case-study/ai-honeycomb-exports.png",
+        title: "Ready for the kit",
+        caption: "The honeycomb in colour, line and white versions, the kind of icon data that goes into the design kit.",
+        alt: "Honeycomb icon exports in colour, line and white",
+      },
+      {
+        kind: "image",
+        src: "case-study/ai-overlap-versions.png",
+        title: "Overlap versions",
+        caption: "Versions of an overlapping Atrium mark, including a white version for dark backgrounds.",
+        alt: "Overlapping Atrium mark versions, including a white one",
       },
       {
         kind: "diagram",

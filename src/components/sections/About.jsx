@@ -20,7 +20,7 @@ export default function About() {
                 pipeline, equally at home in Figma as in a front-end codebase.
               </p>
               <p className="about-body-paragraph">
-                Right now I'm designing and building product UI at <strong>COHO</strong>, including core parts of its Atrium app store and AI platform.
+                Right now I'm designing and building product UI at <strong>COHO</strong>, which makes web software for managing HMOs and other shared homes, including core parts of its Atrium app store and AI platform.
                 I've built token-based design systems, shipped <strong>Stripe-integrated booking flows</strong>, and maintained
                 multi-tenant frontend architectures from day one to production. I also use AI agents day to day, with shared memory, clear rules and proper review.
               </p>

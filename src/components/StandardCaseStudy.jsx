@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import CohoDiagram from "./CohoDiagrams";
+import AtriumDockDemo from "./AtriumDockDemo";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -52,6 +53,8 @@ export default function StandardCaseStudy({ study, onOpenArticle, heroRef }) {
           </div>
         ))}
       </div>
+
+      {study.dockDemo && <AtriumDockDemo />}
 
       {study.heroImage && (
         <section className="cs-showcase-section">

@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Alex Bramwell",
-    "label": "UX Engineer / Frontend Developer",
+    "label": "Product Designer",
     "email": "alex.s.bramwell.86@gmail.com",
     "phone": "07961 099 889",
     "url": "https://alexanderbramwell.github.io/portfolio.alexBramwell/",
@@ -9,13 +9,14 @@
       "region": "Nottinghamshire",
       "countryCode": "GB"
     },
-    "summary": "Design-trained frontend engineer with 7+ years building production SaaS interfaces. I own the full pipeline from Figma wireframes through to deployed React components, with deep expertise in design systems, WCAG accessibility, and mobile-first UX. I studied Graphic Design at the University of Lincoln, which gives me a formal grounding in composition, hierarchy, and visual communication that most engineers lack. I bridge the gap between design and engineering rather than working on one side of the fence.",
-    "about": "I'm a UX Engineer with a BA in Graphic Design from the University of Lincoln and 7+ years shipping interfaces for SaaS platforms. I work across the full design-to-code pipeline, equally at home in Figma as in a React codebase. I've built token-based design systems, authored full wireframe specifications for enterprise clients, shipped Stripe-integrated booking flows, and maintained multi-tenant frontend architectures from day one to production.",
+    "summary": "Product Designer who builds. I have a BA in Graphic Design from the University of Lincoln, where I studied letterforms, and 7+ years shipping interfaces for SaaS platforms. I take features from Figma into production front-end code, with a focus on design systems, accessibility and mobile-first UX. I currently design and build product UI at COHO, and I use AI agents as part of my everyday workflow.",
+    "about": "I'm a Product Designer who builds, with a BA in Graphic Design from the University of Lincoln and 7+ years shipping interfaces for SaaS platforms. I work across the full design-to-code pipeline, equally at home in Figma as in a front-end codebase. At COHO I design and build product UI, including core parts of the Atrium app store and AI platform. I've built token-based design systems, shipped Stripe-integrated booking flows, and maintained multi-tenant frontend architectures from day one to production.",
     "strengths": [
       "Design Systems: Token-based component libraries in Storybook.js, the single source of truth between design and engineering.",
       "Mobile-first SaaS: Responsive, accessible interfaces for multi-tenant platforms, from booking flows to complex admin dashboards.",
       "Full pipeline ownership: From Figma wireframes through to deployed React components. I own the whole design-to-production journey.",
-      "Accessibility-first: Every interface targets WCAG 2.1 AA as a baseline, covering keyboard navigation, colour contrast, and screen readers."
+      "Accessibility-first: Every interface targets WCAG 2.1 AA as a baseline, covering keyboard navigation, colour contrast, and screen readers.",
+      "AI-assisted workflow: shared AI memory, clear agent rules, before-and-after review screenshots and CI checks, so fast work stays safe."
     ],
     "profiles": [
       {
@@ -40,6 +41,19 @@
     }
   ],
   "work": [
+    {
+      "company": "COHO",
+      "position": "Product Designer",
+      "startDate": "2026-08",
+      "endDate": "Present",
+      "summary": "Product Designer who builds, on a shared-housing management platform. I design features in Figma and ship them in the Angular front end, working with AI agents as part of my everyday workflow.",
+      "highlights": [
+        "Designed and built core parts of COHO Atrium, the app store and AI platform: the store page, the app dock, the AI connector panel and a shared motion system, ahead of its November 2026 launch.",
+        "Built the Atrium design system site and helped create a design kit that lets AI tools build apps that look like COHO.",
+        "Designed and shipped UI across onboarding, billing and usage screens.",
+        "Set up an AI-assisted workflow with shared notes and memory, specialised agents, before-and-after review screenshots and CI checks."
+      ]
+    },
     {
       "company": "MailMetrics",
       "position": "UX Engineer",
@@ -99,11 +113,11 @@
   "skills": [
     {
       "name": "UI/UX Design",
-      "keywords": ["Figma", "Adobe XD", "Balsamiq", "Design Systems", "Wireframing", "Prototyping", "WCAG 2.1 AA", "Mobile-first UX", "User Research", "Usability Testing"]
+      "keywords": ["Figma", "Adobe XD", "Balsamiq", "Design Systems", "Wireframing", "Prototyping", "WCAG 2.1 AA", "Mobile-first UX", "User Research", "Usability Testing", "AI Agents"]
     },
     {
       "name": "Frontend Engineering",
-      "keywords": ["React 19", "TypeScript", "JavaScript ES6+", "HTML5", "CSS3", "SCSS Modules", "Vite", "React Router", "Storybook.js", "Component Libraries"]
+      "keywords": ["React 19", "TypeScript", "JavaScript ES6+", "Angular", "HTML5", "CSS3", "SCSS Modules", "Vite", "React Router", "Storybook.js", "Component Libraries"]
     },
     {
       "name": "Platform & Infrastructure",
@@ -111,6 +125,12 @@
     }
   ],
   "projects": [
+    {
+      "name": "COHO Atrium",
+      "description": "Core parts of COHO's app store and AI platform, including the store page, app dock, AI connector panel and shared motion system, designed and built ahead of the November 2026 launch.",
+      "url": "https://coho.life/management/atrium/apps/",
+      "keywords": ["Product Design", "Figma", "Angular", "SCSS", "Motion"]
+    },
     {
       "name": "NoSweat Fitness",
       "description": "Multi-tenant SaaS platform for gyms. Each gym gets a fully branded site with class booking, WOD programming, Stripe payments, coach profiles, and a member dashboard. Designed and built end-to-end as a solo project.",

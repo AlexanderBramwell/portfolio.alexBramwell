@@ -11,8 +11,16 @@
   gap: 24px;
   margin-top: 56px;
 
+  > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
   @media (max-width: $breakpoint-tablet) {
     grid-template-columns: 1fr;
+
+    > :nth-child(3) {
+      grid-column: auto;
+    }
   }
 }
 

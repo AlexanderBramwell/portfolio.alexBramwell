@@ -72,7 +72,8 @@
 
 .project-external-link-row {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
 }
 
 .project-external-link {
@@ -246,4 +247,79 @@
   color: var(--color-text-secondary);
   line-height: 1.65;
   margin-bottom: 16px;
+}
+
+.coho-project-grid {
+  margin-top: 24px;
+}
+
+.coho-secondary-links {
+  margin-bottom: 18px;
+}
+
+.coho-project-grid .secondary-project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.coho-project-grid .secondary-project-card .featured-project-case-study-button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.coho-also {
+  margin-top: 28px;
+}
+
+.coho-also-header {
+  margin-top: 0;
+}
+
+.coho-also-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  margin-top: 16px;
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.coho-also-card {
+  background: var(--color-background);
+  padding: 24px 26px;
+}
+
+.coho-also-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin-bottom: 8px;
+}
+
+.coho-also-text {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.experience-article-link {
+  margin-top: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: var(--color-accent);
+  cursor: pointer;
+
+  &:hover { opacity: 0.75; }
 }

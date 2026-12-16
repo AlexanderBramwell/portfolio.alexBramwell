@@ -20,7 +20,7 @@ export default function Skills() {
               <div className="skill-category-card">
                 <div className="skill-category-header">
                   <span className="skill-category-title">{category.title}</span>
-                  <span className="skill-category-item-count">0{category.skills.length}</span>
+                  <span className="skill-category-item-count">{String(category.skills.length).padStart(2, "0")}</span>
                 </div>
                 <div className="skill-chip-list">
                   {category.skills.map((skill) => (

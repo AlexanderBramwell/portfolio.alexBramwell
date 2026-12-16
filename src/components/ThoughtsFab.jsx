@@ -15,6 +15,7 @@ const ARTICLES = [
   { id: "typescript-basics", title: "TypeScript basics" },
   { id: "javascript-essentials", title: "JavaScript essentials" },
   { id: "gsap-animation-architecture", title: "How I animated this portfolio" },
+  { id: "how-i-build-with-ai", title: "How I build with AI" },
 ];
 
 export default function ThoughtsFab({ onOpenArticle }) {

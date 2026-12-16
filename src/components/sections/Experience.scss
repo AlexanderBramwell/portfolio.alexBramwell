@@ -76,6 +76,21 @@
   line-height: 1.65;
 }
 
+.experience-article-link {
+  margin-top: 18px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: var(--color-accent);
+  cursor: pointer;
+
+  &:hover { opacity: 0.75; }
+}
+
 .experience-achievement-bullet-marker {
   color: var(--color-accent);
   font-family: var(--font-mono);

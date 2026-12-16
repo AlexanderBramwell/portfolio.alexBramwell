@@ -127,6 +127,16 @@ const ARTICLES = [
     readTime: "9 min read",
     category: "engineering",
   },
+  {
+    id: "how-i-build-with-ai",
+    number: "13",
+    title: "How I build with AI",
+    subtitle: "My AI memory, agent workflow, review habits and CI/CD, and why they matter if you hire me",
+    tags: ["AI Agents", "Workflow", "CI/CD", "Process"],
+    readTime: "6 min read",
+    category: "engineering",
+    featured: true,
+  },
 ];
 
 export default function Thinking({ onOpenArticle }) {

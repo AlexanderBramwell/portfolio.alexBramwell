@@ -157,6 +157,19 @@
   margin-bottom: 20px;
 }
 
+.am-list {
+  margin: 0 0 16px;
+  padding-left: 1.15em;
+  max-width: 65ch;
+
+  li {
+    font-size: 17px;
+    color: var(--color-text-secondary);
+    line-height: 1.85;
+    margin-bottom: 6px;
+  }
+}
+
 .am-section-paragraph {
   font-size: 17px;
   color: var(--color-text-secondary);

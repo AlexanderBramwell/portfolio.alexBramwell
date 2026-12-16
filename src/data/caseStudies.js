@@ -212,18 +212,14 @@ export const CASE_STUDIES = {
     },
     visuals: [
       {
-        kind: "image",
-        src: "case-study/ai-hexagon-explorations.png",
+        kind: "hex-ripple",
         title: "Hexagon explorations",
         caption: "Ways into the Atrium hexagon. Every hexagon is its own shape with a stroke, magenta is always COHO, and everything else is an app.",
-        alt: "Twelve explorations of the Atrium hexagon mark",
       },
       {
-        kind: "image",
-        src: "case-study/ai-connector-plugs.png",
+        kind: "plug-morph",
         title: "An icon for the AI connector",
         caption: "Options for the AI connector icon, from the Atrium blocks to plugs, each shown large and at small sizes.",
-        alt: "Icon options for the AI connector, shown large and small",
       },
       {
         kind: "image",

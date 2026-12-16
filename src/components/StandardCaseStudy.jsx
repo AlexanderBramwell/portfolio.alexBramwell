@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import CohoDiagram from "./CohoDiagrams";
 import AtriumDockDemo from "./AtriumDockDemo";
+import { HexRipple, PlugMorph } from "./AiBuilderMotion";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -132,8 +133,12 @@ export default function StandardCaseStudy({ study, onOpenArticle, heroRef }) {
             <div className="cs-screens-grid">
               {study.visuals.map((visual) => (
                 <figure key={visual.title} className="cs-screen-card cs-reveal-card">
-                  <div className="cs-screen-frame">
-                    {visual.kind === "image" ? (
+                  <div className={`cs-screen-frame${visual.kind === "hex-ripple" || visual.kind === "plug-morph" ? " cs-screen-frame-live" : ""}`}>
+                    {visual.kind === "hex-ripple" ? (
+                      <HexRipple />
+                    ) : visual.kind === "plug-morph" ? (
+                      <PlugMorph />
+                    ) : visual.kind === "image" ? (
                       <img src={BASE + visual.src} alt={visual.alt} loading="lazy" />
                     ) : (
                       <CohoDiagram id={visual.id} />

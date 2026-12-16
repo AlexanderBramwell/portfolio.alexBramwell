@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
+import { ATRIUM_EASE } from "../data/atriumMotion";
 import "./AtriumDockDemo.scss";
 
 // Rebuilt from the shipped Atrium dock timings. Names and icons are generic.
 
 const VISIBLE = 4;
-const SPRING = "cubic-bezier(0.34, 1.4, 0.64, 1)";
-const SMOOTH = "cubic-bezier(0.45, 0, 0.55, 1)";
 
 const ICONS = {
   mail: (
@@ -53,11 +52,11 @@ const EXTRAS = [
 ];
 
 const CURVES = [
-  { name: "Spring", easing: "cubic-bezier(0.34, 1.4, 0.64, 1)", note: "Joins and menus" },
-  { name: "Settle", easing: "cubic-bezier(0.2, 0.8, 0.3, 1)", note: "Bubbles" },
-  { name: "Exit", easing: "cubic-bezier(0.5, 0, 0.75, 0)", note: "Leaves" },
-  { name: "Smooth", easing: "cubic-bezier(0.45, 0, 0.55, 1)", note: "Landings" },
-  { name: "Hover", easing: "cubic-bezier(0.34, 1.56, 0.64, 1)", note: "Icons" },
+  { name: "Spring", easing: ATRIUM_EASE.spring, note: "Joins and menus" },
+  { name: "Settle", easing: ATRIUM_EASE.settle, note: "Bubbles" },
+  { name: "Exit", easing: ATRIUM_EASE.exit, note: "Leaves" },
+  { name: "Smooth", easing: ATRIUM_EASE.smooth, note: "Landings" },
+  { name: "Hover", easing: ATRIUM_EASE.hover, note: "Icons" },
 ];
 
 const TOKENS = [

@@ -1777,6 +1777,13 @@
     border-color: var(--color-accent-border);
     transform: translateY(-4px);
   }
+
+  &.cs-screen-frame-live,
+  .cs-screen-card:hover &.cs-screen-frame-live {
+    overflow: visible;
+    background: #f7f7f5;
+    transform: none;
+  }
 }
 
 .cs-screen-caption {

@@ -223,6 +223,27 @@ export const CASE_STUDIES = {
       },
       {
         kind: "image",
+        src: "case-study/atrium-design-button-dark.jpg",
+        title: "Button, in dark mode",
+        caption: "The Button page on the Atrium design system, in dark mode, with the live example and the anatomy of a button.",
+        alt: "Atrium design system Button page in dark mode, with Save changes and Cancel",
+      },
+      {
+        kind: "image",
+        src: "case-study/atrium-design-home.jpg",
+        title: "The design system home",
+        caption: "The public home page: browse components, download atrium.css, or hand the whole system to an AI tool.",
+        alt: "Atrium design system home page, Build screens that feel at home in COHO",
+      },
+      {
+        kind: "image",
+        src: "case-study/atrium-design-for-ai.jpg",
+        title: "Written for an AI tool",
+        caption: "The same system as files an AI tool can read: llms-full.txt, atrium.css and the design tokens.",
+        alt: "Using it with AI page, listing llms-full.txt, atrium.css and tokens.json",
+      },
+      {
+        kind: "image",
         src: "case-study/ai-honeycomb-exports.png",
         title: "Ready for the kit",
         caption: "The honeycomb in colour, line and white versions, the kind of icon data that goes into the design kit.",

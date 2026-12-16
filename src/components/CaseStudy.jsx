@@ -2,6 +2,8 @@ import { useRef, useEffect, useCallback, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTheme } from "../context/ThemeContext";
+import { CASE_STUDIES } from "../data/caseStudies";
+import StandardCaseStudy from "./StandardCaseStudy";
 import "./CaseStudy.scss";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -865,7 +867,7 @@ function ModulesModal({ isOpen, onClose }) {
   );
 }
 
-export default function CaseStudy({ isOpen, onClose, onOpenArticle }) {
+export default function CaseStudy({ caseStudyId = "nosweat", isOpen, onClose, onOpenArticle }) {
   const overlayRef = useRef(null);
   const scrollContainerRef = useRef(null);
   const heroRef = useRef(null);
@@ -1043,7 +1045,7 @@ export default function CaseStudy({ isOpen, onClose, onOpenArticle }) {
       cleanup();
       document.body.style.overflow = "";
     };
-  }, [isOpen, cleanup, isReduced]);
+  }, [isOpen, caseStudyId, cleanup, isReduced]);
 
   const handleClose = () => {
     if (isReduced) {
@@ -1063,15 +1065,22 @@ export default function CaseStudy({ isOpen, onClose, onOpenArticle }) {
   };
 
   if (!isOpen) return null;
+  const study = CASE_STUDIES[caseStudyId];
+  if (!study) return null;
+  const isNosweat = study.kind === "nosweat";
 
   return (
     <div className="cs-overlay" ref={overlayRef}>
-      <ResearchModal isOpen={isResearchOpen} onClose={() => setIsResearchOpen(false)} />
-      <SitemapModal isOpen={isSitemapOpen} onClose={() => setIsSitemapOpen(false)} />
-      <StackModal isOpen={isStackOpen} onClose={() => setIsStackOpen(false)} />
-      <AIModal isOpen={isAiOpen} onClose={() => setIsAiOpen(false)} />
-      <CicdModal isOpen={isCicdOpen} onClose={() => setIsCicdOpen(false)} />
-      <ModulesModal isOpen={isModulesOpen} onClose={() => setIsModulesOpen(false)} />
+      {isNosweat && (
+        <>
+          <ResearchModal isOpen={isResearchOpen} onClose={() => setIsResearchOpen(false)} />
+          <SitemapModal isOpen={isSitemapOpen} onClose={() => setIsSitemapOpen(false)} />
+          <StackModal isOpen={isStackOpen} onClose={() => setIsStackOpen(false)} />
+          <AIModal isOpen={isAiOpen} onClose={() => setIsAiOpen(false)} />
+          <CicdModal isOpen={isCicdOpen} onClose={() => setIsCicdOpen(false)} />
+          <ModulesModal isOpen={isModulesOpen} onClose={() => setIsModulesOpen(false)} />
+        </>
+      )}
       <div className="cs-scroll-container" ref={scrollContainerRef}>
         <button className="cs-close-button" onClick={handleClose} aria-label="Close case study">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1080,6 +1089,8 @@ export default function CaseStudy({ isOpen, onClose, onOpenArticle }) {
           </svg>
         </button>
 
+        {isNosweat ? (
+        <>
         {/* ===== HERO ===== */}
         <div className="cs-hero" ref={heroRef}>
           <div className="cs-hero-bg-layer" />
@@ -1404,6 +1415,10 @@ export default function CaseStudy({ isOpen, onClose, onOpenArticle }) {
             </div>
           </div>
         </section>
+        </>
+        ) : (
+          <StandardCaseStudy study={study} onOpenArticle={onOpenArticle} heroRef={heroRef} />
+        )}
       </div>
     </div>
   );

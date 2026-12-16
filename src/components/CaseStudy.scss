@@ -92,6 +92,11 @@
   br + & { display: block; }
 }
 
+.cs-hero-title-compact {
+  font-size: clamp(36px, 6.5vw, 76px);
+  letter-spacing: -2.5px;
+}
+
 .cs-hero-subtitle {
   font-size: clamp(16px, 2vw, 19px);
   color: var(--color-text-secondary);
@@ -109,7 +114,8 @@
 
 .cs-hero-links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
 
   a {
     font-family: var(--font-mono);
@@ -1771,6 +1777,13 @@
     border-color: var(--color-accent-border);
     transform: translateY(-4px);
   }
+
+  &.cs-screen-frame-live,
+  .cs-screen-card:hover &.cs-screen-frame-live {
+    overflow: visible;
+    background: #f7f7f5;
+    transform: none;
+  }
 }
 
 .cs-screen-caption {
@@ -2040,6 +2053,64 @@
     border-color: var(--color-border-hover);
     transform: translateY(-2px);
   }
+}
+
+.cs-prose {
+  max-width: 680px;
+
+  p {
+    font-size: clamp(15px, 1.8vw, 17px);
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+    margin: 0 0 16px;
+
+    &:last-child { margin-bottom: 0; }
+  }
+}
+
+.cs-section-heading + .cs-prose,
+.cs-section-heading + .cs-shipped-list {
+  margin-top: -20px;
+}
+
+.cs-shipped-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+}
+
+.cs-shipped-item {
+  display: flex;
+  gap: 14px;
+  padding: 18px 22px;
+  background: var(--color-surface);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.cs-shipped-marker {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.cs-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-background);
+}
+
+.cs-deep-dive-section .cs-prose {
+  margin-bottom: 28px;
+}
+
+.cs-meta-value {
+  overflow-wrap: break-word;
 }
 
 // CSS fallback when GSAP is disabled

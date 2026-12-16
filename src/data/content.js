@@ -1,12 +1,12 @@
 export const SKILL_CATEGORIES = [
   {
     title: "UI/UX Design",
-    skills: ["Figma", "Adobe XD", "Balsamiq", "Design Systems", "Wireframing", "Prototyping", "WCAG 2.1 AA", "Mobile-first UX", "User Research", "Usability Testing"],
+    skills: ["Figma", "Adobe XD", "Balsamiq", "Design Systems", "Wireframing", "Prototyping", "WCAG 2.1 AA", "Mobile-first UX", "User Research", "Usability Testing", "AI Agents"],
     highlightedSkills: ["Figma", "Design Systems", "WCAG 2.1 AA"],
   },
   {
     title: "Frontend Engineering",
-    skills: ["React 19", "TypeScript", "JavaScript ES6+", "HTML5", "CSS3", "SCSS Modules", "Vite", "React Router", "Storybook.js", "Component Libraries"],
+    skills: ["React 19", "TypeScript", "JavaScript ES6+", "Angular", "HTML5", "CSS3", "SCSS Modules", "Vite", "React Router", "Storybook.js", "Component Libraries"],
     highlightedSkills: ["React 19", "TypeScript", "Storybook.js"],
   },
   {
@@ -17,6 +17,18 @@ export const SKILL_CATEGORIES = [
 ];
 
 export const EXPERIENCE_ITEMS = [
+  {
+    company: "COHO",
+    role: "Product Designer",
+    dateRange: "Aug 2026 – present",
+    articleId: "how-i-build-with-ai",
+    achievements: [
+      "Design and build product UI for COHO, web software for managing HMOs and other shared homes, taking features from Figma into the Angular front end myself.",
+      "Designed and built core parts of COHO Atrium, the app store and AI platform: the store page, the app dock, the AI connector panel and a shared motion system, ahead of its November 2026 launch.",
+      "Built the Atrium design system site and helped create a design kit that lets AI tools build apps that look like COHO.",
+      "Designed and shipped UI across onboarding, billing and usage screens, and set up an AI-assisted workflow with shared memory, specialised agents and before-and-after review screenshots.",
+    ],
+  },
   {
     company: "MailMetrics",
     role: "UX Engineer",
@@ -60,4 +72,5 @@ export const ROLE_PHRASES = [
   "builds the frontend",
   "owns the design system",
   "ships accessible UI",
+  "designs with AI agents",
 ];

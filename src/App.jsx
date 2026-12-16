@@ -3,6 +3,7 @@
 // I chose to keep all modal state here rather than using a router or global store.
 // There are only three modals (contact, case study, article) and they never nest
 // in ways that need URL history, so useState at the root keeps things simple.
+// The case study modal is keyed by id so more than one study can share it.
 // Section links stay as hash anchors. useSectionDeepLink scrolls to that hash
 // (or to a path alias such as /work) once the sections have been rendered.
 //
@@ -36,7 +37,7 @@ export default function App() {
   useSectionDeepLink();
   const [isNavigationScrolled, setIsNavigationScrolled] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [isCaseStudyOpen, setIsCaseStudyOpen] = useState(false);
+  const [caseStudyId, setCaseStudyId] = useState(null);
   const [openArticleId, setOpenArticleId] = useState(null);
   const [isDownloadOpen, setIsDownloadOpen] = useState(false);
 
@@ -57,13 +58,13 @@ export default function App() {
         <hr className="full-width-rule" />
         <Skills />
         <hr className="full-width-rule" />
-        <Projects onOpenCaseStudy={() => setIsCaseStudyOpen(true)} onOpenArticle={(id) => setOpenArticleId(id)} />
+        <Projects onOpenCaseStudy={(id) => setCaseStudyId(id)} onOpenArticle={(id) => setOpenArticleId(id)} />
         <hr className="full-width-rule" />
         <DesignSystem />
         <hr className="full-width-rule" />
         <Thinking onOpenArticle={(id) => setOpenArticleId(id)} />
         <hr className="full-width-rule" />
-        <Experience />
+        <Experience onOpenArticle={(id) => setOpenArticleId(id)} />
         <hr className="full-width-rule" />
         <Contact onOpenContact={() => setIsContactOpen(true)} />
         <hr className="full-width-rule" />
@@ -71,7 +72,7 @@ export default function App() {
       </main>
       <Suspense fallback={null}>
         {isContactOpen && <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />}
-        {isCaseStudyOpen && <CaseStudy isOpen={isCaseStudyOpen} onClose={() => setIsCaseStudyOpen(false)} onOpenArticle={(id) => setOpenArticleId(id)} />}
+        {caseStudyId && <CaseStudy caseStudyId={caseStudyId} isOpen={!!caseStudyId} onClose={() => setCaseStudyId(null)} onOpenArticle={(id) => setOpenArticleId(id)} />}
         {openArticleId && <ArticleModal articleId={openArticleId} isOpen={!!openArticleId} onClose={() => setOpenArticleId(null)} />}
         {isDownloadOpen && <DownloadModal isOpen={isDownloadOpen} onClose={() => setIsDownloadOpen(false)} />}
         <ThoughtsFab onOpenArticle={(id) => setOpenArticleId(id)} />

@@ -15,14 +15,14 @@ export default function About() {
               </div>
               <SplitHeading className="section-main-heading">Design <br /><em>meets</em> <br />engineering</SplitHeading>
               <p className="about-body-paragraph" style={{ marginTop: "24px" }}>
-                I'm a UX Engineer with a <strong>BA in Graphic Design</strong> from the University of Lincoln
-                and 7+ years shipping interfaces for SaaS platforms. I work across the full design-to-code
-                pipeline, equally at home in Figma as in a React codebase.
+                I'm a Product Designer who builds, with a <strong>BA in Graphic Design</strong> from the University of Lincoln,
+                where I studied letterforms, and 7+ years shipping interfaces for SaaS platforms. I work across the full design-to-code
+                pipeline, equally at home in Figma as in a front-end codebase.
               </p>
               <p className="about-body-paragraph">
-                I've built token-based design systems, authored full wireframe specifications for
-                enterprise clients, shipped <strong>Stripe-integrated booking flows</strong>, and maintained
-                multi-tenant frontend architectures from day one to production.
+                Right now I'm designing and building product UI at <strong>COHO</strong>, which makes web software for managing HMOs and other shared homes, including core parts of its Atrium app store and AI platform.
+                I've built token-based design systems, shipped <strong>Stripe-integrated booking flows</strong>, and maintained
+                multi-tenant frontend architectures from day one to production. I also use AI agents day to day, with shared memory, clear rules and proper review.
               </p>
               <div className="about-attribute-pill-list">
                 {[

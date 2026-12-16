@@ -1,0 +1,156 @@
+@use '../styles/variables' as *;
+
+.hex-ripple {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 12px;
+  background: #f7f7f5;
+}
+
+.hex-tile {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) scale(0.86);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.hex-ripple.is-shown .hex-tile {
+  animation: hex-ripple var(--t-in) var(--ease-spring) both;
+}
+
+.hex-tile.is-settled {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  transition: transform var(--t-hover) var(--ease-hover);
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px) scale(1.045);
+    outline: none;
+  }
+}
+
+@keyframes hex-ripple {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.plug-morph {
+  background: #f7f7f5;
+  padding: 16px 16px 12px;
+}
+
+.plug-stage {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 420px;
+  margin: 0 auto;
+
+  img {
+    position: absolute;
+    inset: 8%;
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+    opacity: 0;
+    transform: scale(0.9) rotate(-2deg);
+    filter: blur(7px);
+    transition:
+      opacity var(--t-out) var(--ease-exit),
+      filter var(--t-out) var(--ease-exit),
+      transform var(--t-out) var(--ease-exit);
+    pointer-events: none;
+  }
+
+  img.is-on {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    z-index: 1;
+    transition:
+      opacity var(--t-in) var(--ease-spring),
+      filter 300ms var(--ease-spring),
+      transform var(--t-in) var(--ease-spring);
+  }
+}
+
+.plug-label {
+  margin: 8px 0 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: #5c5c56;
+}
+
+.plug-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+
+  button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #c8c8c2;
+    cursor: pointer;
+  }
+
+  button.is-on { background: #CC0A73; transform: scale(1.15); }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .hex-ripple {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+}
+
+.hex-ripple.is-reduced .hex-tile,
+[data-motion="reduced"] .hex-tile {
+  opacity: 1;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+
+.plug-morph.is-reduced .plug-stage img,
+[data-motion="reduced"] .plug-stage img {
+  transition: none;
+  filter: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .hex-tile {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+
+  html:not([data-motion="full"]) .plug-stage img {
+    transition: none;
+    filter: none;
+    transform: none;
+  }
+}

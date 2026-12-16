@@ -3,7 +3,7 @@ import SplitHeading from "../SplitHeading";
 import { EXPERIENCE_ITEMS } from "../../data/content";
 import "./Experience.scss";
 
-export default function Experience() {
+export default function Experience({ onOpenArticle }) {
   return (
     <section className="page-section" id="experience">
       <div className="page-container">
@@ -32,6 +32,15 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
+                  {job.articleId && (
+                    <button
+                      type="button"
+                      className="experience-article-link"
+                      onClick={() => onOpenArticle && onOpenArticle(job.articleId)}
+                    >
+                      How I build with AI &rarr;
+                    </button>
+                  )}
                 </div>
               </div>
             </ScrollReveal>

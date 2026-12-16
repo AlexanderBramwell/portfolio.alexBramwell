@@ -308,6 +308,16 @@ function renderBody(body, codeToggles, interactives) {
           <pre><code>{highlightSyntax(code)}</code></pre>
         </div>
       );
+    } else if (blocks[i].split("\n").every((line) => line.trim() === "" || line.trim().startsWith("- "))) {
+      const items = blocks[i].split("\n").map((line) => line.trim()).filter(Boolean).map((line) => line.slice(2));
+      result.push(
+        <ul key={`ul-${i}`} className="am-list">
+          {items.map((item) => (
+            <li key={item}>{parseLinks(item)}</li>
+          ))}
+        </ul>
+      );
+      i++;
     } else {
       result.push(
         <p key={`p-${i}`} className="am-section-paragraph">{parseLinks(blocks[i])}</p>
@@ -1884,9 +1894,174 @@ function NoSweatIllustration() {
   );
 }
 
+function AiBuildIllustration() {
+  const svgRef = useRef(null);
+  const { isReduced } = useTheme();
+
+  useEffect(() => {
+    if (isReduced || !svgRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(".aib-node", { opacity: 0, y: 10 }, {
+        opacity: 1, y: 0, duration: 0.45, stagger: 0.12, delay: 0.2, ease: "power2.out",
+      });
+      gsap.fromTo(".aib-link", { strokeDashoffset: 80 }, {
+        strokeDashoffset: 0, duration: 0.6, stagger: 0.08, delay: 0.5, ease: "power2.out",
+      });
+    }, svgRef);
+    return () => ctx.revert();
+  }, [isReduced]);
+
+  return (
+    <svg ref={svgRef} className="article-illustration" viewBox="0 0 400 280" fill="none">
+      <rect className="aib-node" x="145" y="108" width="110" height="64" rx="8" stroke="var(--color-accent)" strokeWidth="1.5" />
+      <text className="aib-node" x="200" y="136" textAnchor="middle" fill="var(--color-accent)" fontSize="13" fontFamily="var(--font-display)" fontWeight="700">Session</text>
+      <text className="aib-node" x="200" y="154" textAnchor="middle" fill="var(--color-text-secondary)" fontSize="9" fontFamily="var(--font-mono)">STARTS INFORMED</text>
+      {[
+        { x: 24, y: 28, label: "Notes" },
+        { x: 156, y: 28, label: "Memory" },
+        { x: 288, y: 28, label: "Rules" },
+        { x: 24, y: 196, label: "Review" },
+        { x: 288, y: 196, label: "Checks" },
+      ].map((node) => (
+        <g key={node.label}>
+          <rect className="aib-node" x={node.x} y={node.y} width="88" height="44" rx="6" stroke="var(--color-border)" />
+          <text className="aib-node" x={node.x + 44} y={node.y + 27} textAnchor="middle" fill="var(--color-text-primary)" fontSize="12" fontFamily="var(--font-mono)">{node.label}</text>
+        </g>
+      ))}
+      <path className="aib-link" d="M68 72 V108 H145" stroke="var(--color-accent)" strokeWidth="1" strokeDasharray="80" opacity="0.7" />
+      <path className="aib-link" d="M200 72 V108" stroke="var(--color-accent)" strokeWidth="1" strokeDasharray="80" opacity="0.7" />
+      <path className="aib-link" d="M332 72 V108 H255" stroke="var(--color-accent)" strokeWidth="1" strokeDasharray="80" opacity="0.7" />
+      <path className="aib-link" d="M68 196 V172 H145" stroke="var(--color-accent)" strokeWidth="1" strokeDasharray="80" opacity="0.7" />
+      <path className="aib-link" d="M332 196 V172 H255" stroke="var(--color-accent)" strokeWidth="1" strokeDasharray="80" opacity="0.7" />
+    </svg>
+  );
+}
+
+const AiMemoryDiagram = (
+  <svg viewBox="0 0 560 220" role="img" aria-label="Notes, memory, rules and skills sit outside the chat and feed each new session">
+    <rect x="20" y="70" width="120" height="80" rx="8" fill="var(--color-surface-raised)" stroke="var(--color-border)" />
+    <text x="80" y="106" textAnchor="middle" fill="var(--color-text-primary)" fontSize="14" fontFamily="var(--font-display)" fontWeight="700">Notes</text>
+    <text x="80" y="126" textAnchor="middle" fill="var(--color-text-secondary)" fontSize="10" fontFamily="var(--font-mono)">THE VAULT</text>
+    <rect x="160" y="70" width="120" height="80" rx="8" fill="var(--color-surface-raised)" stroke="var(--color-border)" />
+    <text x="220" y="106" textAnchor="middle" fill="var(--color-text-primary)" fontSize="14" fontFamily="var(--font-display)" fontWeight="700">Memory</text>
+    <text x="220" y="126" textAnchor="middle" fill="var(--color-text-secondary)" fontSize="10" fontFamily="var(--font-mono)">WHAT IT KNOWS</text>
+    <rect x="300" y="36" width="100" height="56" rx="8" fill="var(--color-surface-raised)" stroke="var(--color-border)" />
+    <text x="350" y="68" textAnchor="middle" fill="var(--color-text-primary)" fontSize="13" fontFamily="var(--font-display)" fontWeight="700">Rules</text>
+    <rect x="300" y="128" width="100" height="56" rx="8" fill="var(--color-surface-raised)" stroke="var(--color-border)" />
+    <text x="350" y="160" textAnchor="middle" fill="var(--color-text-primary)" fontSize="13" fontFamily="var(--font-display)" fontWeight="700">Skills</text>
+    <path d="M400 64 H430 V110 H460" fill="none" stroke="var(--color-accent)" strokeWidth="1.5" />
+    <path d="M400 156 H430 V110 H460" fill="none" stroke="var(--color-accent)" strokeWidth="1.5" />
+    <path d="M140 110 H160" stroke="var(--color-accent)" strokeWidth="1.5" />
+    <path d="M280 110 H300" stroke="var(--color-accent)" strokeWidth="1.5" />
+    <rect x="460" y="78" width="80" height="64" rx="8" fill="var(--color-surface-raised)" stroke="var(--color-accent)" />
+    <text x="500" y="106" textAnchor="middle" fill="var(--color-accent)" fontSize="13" fontFamily="var(--font-display)" fontWeight="700">Session</text>
+    <text x="500" y="124" textAnchor="middle" fill="var(--color-text-secondary)" fontSize="9" fontFamily="var(--font-mono)">NEW CHAT</text>
+  </svg>
+);
+
+const AiBoardDiagram = (
+  <svg viewBox="0 0 560 200" role="img" aria-label="Tickets, pull requests, chats, calls and notes are fetched into one board">
+    {["Tickets", "PRs", "Chats", "Calls", "Notes"].map((label, i) => (
+      <g key={label}>
+        <rect x={16 + i * 72} y="28" width="64" height="40" rx="6" fill="var(--color-surface-raised)" stroke="var(--color-border)" />
+        <text x={48 + i * 72} y="53" textAnchor="middle" fill="var(--color-text-primary)" fontSize="11" fontFamily="var(--font-mono)">{label}</text>
+        <path d={`M${48 + i * 72} 68 V96`} stroke="var(--color-accent)" strokeWidth="1.5" />
+      </g>
+    ))}
+    <rect x="150" y="108" width="260" height="64" rx="8" fill="var(--color-surface-raised)" stroke="var(--color-accent)" />
+    <text x="280" y="136" textAnchor="middle" fill="var(--color-text-primary)" fontSize="15" fontFamily="var(--font-display)" fontWeight="700">One board</text>
+    <text x="280" y="156" textAnchor="middle" fill="var(--color-text-secondary)" fontSize="10" fontFamily="var(--font-mono)">AI FETCHES, SCRIPTS BUILD THE CARDS</text>
+  </svg>
+);
+
+const AiPipelineDiagram = (
+  <svg viewBox="0 0 560 160" role="img" aria-label="A pull request passes checks, an AI review, a human review, then a squash merge">
+    {["Checks", "AI review", "Person", "Squash"].map((label, i) => (
+      <g key={label}>
+        {i < 3 && <path d={`M${128 + i * 130} 80 H${150 + i * 130}`} stroke="var(--color-accent)" strokeWidth="1.5" />}
+        <rect x={16 + i * 136} y="48" width="112" height="64" rx="8" fill="var(--color-surface-raised)" stroke={i === 3 ? "var(--color-accent)" : "var(--color-border)"} />
+        <text x={72 + i * 136} y="76" textAnchor="middle" fill="var(--color-text-disabled)" fontSize="10" fontFamily="var(--font-mono)">0{i + 1}</text>
+        <text x={72 + i * 136} y="96" textAnchor="middle" fill="var(--color-text-primary)" fontSize="13" fontFamily="var(--font-display)" fontWeight="700">{label}</text>
+      </g>
+    ))}
+  </svg>
+);
+
 /* ===== ARTICLE CONTENT ===== */
 
 const ARTICLES = {
+  "how-i-build-with-ai": {
+    title: "How I build with AI",
+    subtitle: "My AI memory, agent workflow, review habits and CI/CD, and why they matter if you hire me",
+    date: "December 2026",
+    readTime: "6 min read",
+    illustration: AiBuildIllustration,
+    sections: [
+      {
+        heading: "Why I set this up",
+        body: `I'm a designer who builds. At COHO I design product UI and ship it in the front end, and AI tools are part of how I do that every day. The hard part isn't getting an AI to write code. It's making sure it understands the product, follows the same rules every time, and doesn't ship something nobody has checked.
+
+So I built a setup around the AI tools, not just prompts. Here's how it works.`,
+      },
+      {
+        heading: "My AI brain",
+        diagram: AiMemoryDiagram,
+        body: `AI chats forget. Each new session starts blank, so I keep the memory outside the chat.
+
+My main brain is an Obsidian vault of notes about the product and my design work. It holds a learning path through the codebase, one page per design project, one note per code branch, recorded call notes, and handover notes from long AI chats. It's backed up to a private GitHub repo, so sessions on my phone or in the cloud can read it too.
+
+On top of that sits the AI's own memory. When a Claude session starts, a small check looks for anything new in the vault and saves what matters into memory, so the next session already knows it. A readable copy of that memory is mirrored back into the vault, so I can see what it knows.
+
+Rules live separately from facts. There's one short rules file that loads in every session, plus skills that load only for certain kinds of work, like pull requests or Figma. Each rule has its reason written down, so it can be questioned rather than followed blindly.`,
+      },
+      {
+        heading: "One board for all my work",
+        diagram: AiBoardDiagram,
+        body: `My work comes from lots of places: Linear tickets, GitHub pull requests, Discord threads, Notion pages, recorded calls and past AI sessions. I built a tool, coho-tools, that gathers all of that into one Kanban board in Obsidian.
+
+The split is simple: the AI fetches, and plain scripts build the board. Scheduled runs read those sources without changing anything, and scripts turn what they found into cards, removing duplicates along the way. Each card gets a brief, and design cards can get draft options in Figma.`,
+      },
+      {
+        heading: "Working with agents",
+        body: `Most of my coding goes through AI agents, in Claude and Cursor, including cloud agents that work while I'm away from my desk. I also use several specialised assistants, each looking after one area, like the product repo, my board tooling, or commits and pull requests, with one main assistant passing work between them.
+
+Agents are quick, so the rules do the steering:
+
+- Plan first, then build.
+- Front-end changes only, unless agreed otherwise.
+- Nothing is committed, pushed or merged without my OK.
+- No AI attribution in commits.`,
+      },
+      {
+        heading: "Review before anything ships",
+        body: `Every piece of UI work gets checked visually. When a card reaches review, a script takes before-and-after screenshots on desktop and phone, in light and dark mode. I look at those before I ask anyone to review, and they go into the pull request so reviewers can see the change, not just the code.
+
+Changes are also checked in Chrome and Safari, and with reduced motion switched on when animation is involved.`,
+      },
+      {
+        heading: "CI/CD",
+        diagram: AiPipelineDiagram,
+        body: `Automated checks run on every pull request: the back-end build, front-end unit tests, checks that block outdated code patterns, secret scanning, and a check that branch and PR names follow the team's conventions. An AI reviewer comments on the diff, and a person still reviews it after that.
+
+A few habits keep that safety net working:
+
+- Open pull requests ready for review, not as drafts, because drafts skip some checks.
+- Label each PR properly, because labels feed the customer release notes.
+- Squash merge, so each change lands as one clean commit.
+
+Opening or merging a PR also updates the linked ticket's status automatically, and a message goes to the team chat when something merges.
+
+This portfolio has its own small pipeline too. Every push to main builds the site and its Storybook and deploys them to GitHub Pages, then a Lighthouse audit runs and records the scores.`,
+      },
+      {
+        heading: "What this means if you hire me",
+        body: `- I can get up to speed on a new product quickly, because I build the memory and context an AI needs instead of re-explaining everything.
+- I use AI to move faster without losing control. Plans, rules and reviews stay with me.
+- I care about the boring parts: naming, checks, labels, screenshots and clean merges. That's what keeps fast work safe.
+- I can set up a similar workflow for your team, from design system rules for AI tools to review screenshots and CI checks.`,
+      },
+    ],
+  },
   "nosweat-fitness-deep-dive": {
     title: "Building NoSweat Fitness",
     subtitle: "From single-gym prototype to multi-tenant SaaS across 474 commits and counting (still in development)",
